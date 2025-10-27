@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AgriClimate Q&A</title>
+</head>
+<body style="font-family: sans-serif;">
+  <h2>Agri-Climate Q&A System</h2>
+  <input id="question" placeholder="Ask your question..." size="60"/>
+  <button onclick="ask()">Ask</button>
+  <pre id="result"></pre>
+
+  <script>
+    async function ask() {
+      const q = document.getElementById('question').value;
+      const res = await fetch(`http://localhost:8000/ask?question=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      document.getElementById('result').innerText = `${data.answer}\n\nSources: ${data.sources.join(", ")}`;
+    }
+  </script>
+</body>
+</html>
